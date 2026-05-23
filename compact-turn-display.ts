@@ -88,10 +88,14 @@ export default function (pi: ExtensionAPI) {
 				if (context.expanded && original.renderCall) {
 					return original.renderCall(args, theme, context);
 				}
-				return new Text(theme.fg("toolTitle", compactLabel(toolName, args as Record<string, unknown>)), 0, 0);
+				let text = theme.fg("toolTitle", compactLabel(toolName, args as Record<string, unknown>));
+				if (context.isError) {
+					text += theme.fg("error", " [failed]");
+				}
+				return new Text(text, 0, 0);
 			},
 			renderResult(result, options, theme, context) {
-				if (options.expanded || context.isError) {
+				if (options.expanded) {
 					if (original.renderResult) {
 						return original.renderResult(result, options, theme, context);
 					}
